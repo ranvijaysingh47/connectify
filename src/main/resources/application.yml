@@ -1,0 +1,82 @@
+spring:
+  application:
+    name: connectifyapp-backend
+  profiles:
+    active: dev
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+    date-format: com.fasterxml.jackson.databind.util.ISO8601DateFormat
+  ai:
+    openai:
+      base-url: https://generativelanguage.googleapis.com/v1beta/openai/
+      api-key: AIzaSyCKfIQsoXp1I0uQdryam8zofY3AFW_hBeM
+      chat:
+        model: gemini-2.0-flash
+      options:
+        model: gemini-2.0-flash
+        temperature: 0.7
+        max-tokens: 1000
+
+
+## Google Gemini OpenAI Compat Mode ##
+#  spring.ai.openai.base-url=https://generativelanguage.googleapis.com
+#  spring.ai.openai.chat.completions-path=/v1beta/openai/chat/completions
+#  spring.ai.openai.api-key=${GEMINI_API_KEY}
+#  spring.ai.openai.chat.options.model=gemini-2.0-flash
+
+server:
+  port: 8080
+  servlet:
+    context-path: /
+  compression:
+    enabled: true
+    mime-types: text/html,text/xml,text/plain,text/css,text/javascript,application/javascript,application/json
+    min-response-size: 1024
+  tomcat:
+    max-http-form-post-size: 10MB
+    max-swallow-size: 10MB
+
+# Logging configuration
+logging:
+  config: classpath:logback-spring.xml
+  level:
+    com.digitalcards: DEBUG
+    org.springframework.security: DEBUG
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+
+# Application-specific properties
+app:
+  base-url: "http://localhost:8080"
+  cors:
+    allowed-origins: "http://localhost:4200,http://localhost:3000"
+  jwt:
+    secret: "mySuperSecretKeyForJWTGenerationThatIsAtLeast256BitsLong123456789012345678901234567890"
+    expiration: 86400000
+  file:
+    upload-dir: "./uploads"
+    max-size: 10485760
+  audio:
+    supported-formats: "audio/mpeg,audio/wav,audio/ogg,audio/mp4,audio/aac"
+    max-duration: 300
+
+# Swagger/OpenAPI configuration
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+
+
+
+# Google Gemini AI Configuration
+#gemini:
+#  api:
+#    key: AIzaSyCKfIQsoXp1I0uQdryam8zofY3AFW_hBeM
+#  project:
+#    id: gen-lang-client-0723693325
+#  location: us-central1
+#  model:
+#    name: gemini-pro
+
+
+
